@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LLM Speedrun Summary</title>
+</head>
+
+<body>
+
+<h1>2000 Step LLM Speedrun Summary</h1>
+
+<h2>Overview</h2>
+<p>
+This project involved improving a small GPT model trained from scratch on the provided mixed English and Hindi dataset.
+The goal was to achieve the lowest possible bits-per-byte (bpb) score under a limit of 2000 training steps and 2 million parameters.
+</p>
+
+<h2>Baseline</h2>
+<p>
+The initial model used a small GPT architecture with 1,339,840 parameters.
+The baseline validation score was 2.3718 bpb.
+</p>
+
+<h2>Experiments</h2>
+
+<ul>
+<li>
+AdamW optimizer and gradient clipping were tested. This improved the score to 2.3597 bpb.
+</li>
+
+<li>
+Weight tying was tested but resulted in worse validation performance, so it was rejected.
+</li>
+
+<li>
+Cosine learning rate scheduling was tested but increased the bpb score, so it was rejected.
+</li>
+
+<li>
+The embedding dimension was increased from 160 to 192 while staying below the parameter limit.
+This produced the best score of 2.3281 bpb.
+</li>
+</ul>
+
+<h2>Final Architecture</h2>
+<p>
+The final model uses the GPT architecture with:
+</p>
+
+<ul>
+<li>Embedding dimension: 192</li>
+<li>Total parameters: 1,902,720</li>
+<li>Training steps: 2000</li>
+<li>Optimizer: AdamW</li>
+<li>Gradient clipping enabled</li>
+</ul>
+
+<h2>Final Result</h2>
+<p>
+Final checkpoint: ckpt.pt<br>
+Validation bpb: 2.3281
+</p>
+
+<h2>Human and Machine Contribution</h2>
+<p>
+AI tools were used for assistance in understanding code structure, debugging, and exploring possible improvements.
+The experiment decisions, evaluation comparisons, configuration selection, and final submission preparation were performed by the participant.
+</p>
+
+</body>
+</html>
